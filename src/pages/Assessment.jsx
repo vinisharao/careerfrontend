@@ -220,7 +220,7 @@ export default function Assessment({ theme = "light", onBack, onOpenCluster, use
             </div>
 
             <div className="max-w-3xl">
-              <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">Career Discovery Engine</h1>
+              <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">Start your career discovery journey</h1>
               <p className={`mt-4 max-w-2xl text-base leading-7 ${isDark ? "text-slate-300" : "text-slate-600"}`}>Answer all 13 questions. Your results are generated inside this same section.</p>
             </div>
           </div>
@@ -247,8 +247,15 @@ export default function Assessment({ theme = "light", onBack, onOpenCluster, use
 
               <div className={`mt-6 rounded-[28px] border p-6 shadow-[0_20px_40px_rgba(15,23,42,0.06)] ${isDark ? "border-slate-700 bg-slate-900" : "border-slate-200 bg-[#f8fbff]"}`}>
                 <div className={`rounded-[24px] border p-6 shadow-sm ${isDark ? "border-slate-700 bg-slate-950" : "border border-[#d8e9ff] bg-white"}`}>
-                  <p className={`text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-700"}`}>
-                    This is not a test. There are no right answers, no ideal score, and no result that is better than another. Answer honestly, and your first reaction is usually the best one.
+                  <h2 className={`text-xl font-semibold ${isDark ? "text-slate-100" : "text-slate-950"}`}>Before You Begin</h2>
+                  <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+                    This is not a test. There are no right answers, no scores to hack, and no result that is better than another. What this assessment does is ask you 17 carefully chosen questions about how you actually think, what genuinely interests you, and what kind of work feels meaningful—not what sounds impressive.
+                  </p>
+                  <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+                    The assessment consists of 14 multiple-choice questions and 3 short reflection questions, where you'll have the opportunity to express your thoughts in your own words.
+                  </p>
+                  <p className={`mt-4 text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+                    Based on your answers, Try Your Career will recommend careers from our career database that match your natural thinking style, interests, and preferences—not just your subject scores or your family's expectations.
                   </p>
                 </div>
 
@@ -257,22 +264,22 @@ export default function Assessment({ theme = "light", onBack, onOpenCluster, use
                   <div className="mt-5 grid gap-3 sm:grid-cols-3">
                     <div className={`rounded-3xl border p-4 text-sm ${isDark ? "border-slate-700 bg-slate-900 text-slate-300" : "border border-[#e2e8f0] bg-[#f8fafc] text-slate-600"}`}>
                       <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-[#e0efff] text-[#2563eb]">✓</div>
-                      Pick the option that feels most true right now.
+                      <p className="font-semibold text-slate-900">Pick the option that feels most true right now</p>
+                      <p className="mt-2 text-[13px] leading-5 text-slate-600">Not the one that sounds smartest or that you think we want to hear. The more honest you are, the more useful the result.</p>
                     </div>
                     <div className={`rounded-3xl border p-4 text-sm ${isDark ? "border-slate-700 bg-slate-900 text-slate-300" : "border border-[#e2e8f0] bg-[#fdf2fe] text-slate-600"}`}>
                       <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-[#f5e0ff] text-[#7c3aed]">❤️</div>
-                      Go with your gut on the first read.
+                      <p className="font-semibold text-slate-900">Go with your gut on the first read</p>
+                      <p className="mt-2 text-[13px] leading-5 text-slate-600">Most people who overthink their answers end up with less accurate results. Your first instinct is usually the truest one.</p>
                     </div>
                     <div className={`rounded-3xl border p-4 text-sm ${isDark ? "border-slate-700 bg-slate-900 text-slate-300" : "border border-[#e2e8f0] bg-[#f8fafc] text-slate-600"}`}>
                       <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-[#eff6ff] text-[#0f172a]">⭐</div>
-                      There is no ideal result.
+                      <p className="font-semibold text-slate-900">There is no ideal result</p>
+                      <p className="mt-2 text-[13px] leading-5 text-slate-600">Every combination of answers leads somewhere interesting. Wherever you land, there is a real career path waiting.</p>
                     </div>
                   </div>
                 </div>
 
-                <div className={`mt-6 rounded-[24px] p-5 text-sm leading-6 ${isDark ? "border border-slate-700 bg-slate-900 text-slate-400" : "border border-[#e2e8f0] bg-[#f9fafb] text-slate-600"}`}>
-                  Every combination of answers leads somewhere interesting. What matters is finding career directions that fit your values, energy, and long-term goals.
-                </div>
               </div>
             </div>
 
