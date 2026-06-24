@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Lock, Mail, UserCircle2, X } from "lucide-react";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
@@ -37,8 +37,28 @@ export default function AuthModal({ theme = "light", onClose, onAuthSuccess }) {
   const [generatedOtp, setGeneratedOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [error, setError] = useState("");
+  const otpInputRefs = useRef([]);
   const [isSuccessMessage, setIsSuccessMessage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow || "";
+      document.documentElement.style.overflow = previousHtmlOverflow || "";
+    };
+  }, []);
+
+  useEffect(() => {
+    if (otpSent) {
+      otpInputRefs.current[0]?.focus();
+    }
+  }, [otpSent]);
 
   const resetForm = () => {
     setError("");
@@ -51,10 +71,29 @@ export default function AuthModal({ theme = "light", onClose, onAuthSuccess }) {
   };
 
   const handleOtpDigitChange = (index, value) => {
+    if (value.length > 1) {
+      value = value.slice(-1);
+    }
     if (!/^[0-9]?$/.test(value)) return;
+
     const digits = otp.split("").slice(0, 6);
     digits[index] = value;
     setOtp(digits.join(""));
+
+    if (value && index < 5) {
+      otpInputRefs.current[index + 1]?.focus();
+    }
+  };
+
+  const handleOtpKeyDown = (index, event) => {
+    if (event.key === "Backspace" && !otp[index] && index > 0) {
+      otpInputRefs.current[index - 1]?.focus();
+    }
+
+    if (event.key === "Enter" && index < 5) {
+      event.preventDefault();
+      otpInputRefs.current[index + 1]?.focus();
+    }
   };
 
   const otpDigits = Array.from({ length: 6 }, (_, index) => otp[index] || "");
@@ -209,7 +248,7 @@ export default function AuthModal({ theme = "light", onClose, onAuthSuccess }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 16 }}
           transition={{ type: "spring", stiffness: 140, damping: 18 }}
-          className={`w-full max-w-sm rounded-[32px] border p-5 shadow-2xl backdrop-blur-xl ${isDark ? "border-slate-700 bg-slate-950 text-slate-100" : "border border-slate-200 bg-white text-slate-800"}`}
+          className={`w-full max-w-sm max-h-[calc(100vh-2rem)] overflow-y-auto rounded-[32px] border p-5 shadow-2xl backdrop-blur-xl ${isDark ? "border-slate-700 bg-slate-950 text-slate-100" : "border border-slate-200 bg-white text-slate-800"}`}
         >
           <div className="mb-5 flex items-start justify-between gap-3">
             <div>
@@ -252,12 +291,12 @@ export default function AuthModal({ theme = "light", onClose, onAuthSuccess }) {
             <button
               type="button"
               onClick={() => {
-                setAuthMethod("google");
+                setAuthMethod("email");
                 resetForm();
               }}
-              className={`rounded-2xl py-2 text-sm font-semibold transition ${authMethod === "google" ? "bg-cyan-600 text-white shadow" : "text-slate-600 hover:bg-white"}`}
+              className={`rounded-2xl py-2 text-sm font-semibold transition ${authMethod === "email" ? "bg-cyan-600 text-white shadow" : "text-slate-600 hover:bg-white"}`}
             >
-              Gmail
+              Email
             </button>
             <button
               type="button"
@@ -295,6 +334,9 @@ export default function AuthModal({ theme = "light", onClose, onAuthSuccess }) {
                       Send OTP
                     </button>
                   </div>
+                  <p className={`mt-2 text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+                    Demo note: OTP is generated locally and shown in the notification message, not actually sent by SMS.
+                  </p>
                 </label>
 
                 <label className="block">
@@ -307,12 +349,14 @@ export default function AuthModal({ theme = "light", onClose, onAuthSuccess }) {
                       {otpDigits.map((digit, index) => (
                         <input
                           key={index}
+                          ref={(el) => (otpInputRefs.current[index] = el)}
                           type="text"
                           inputMode="numeric"
                           pattern="[0-9]*"
                           maxLength={1}
                           value={digit}
                           onChange={(e) => handleOtpDigitChange(index, e.target.value)}
+                          onKeyDown={(e) => handleOtpKeyDown(index, e)}
                           className={`h-11 w-full rounded-2xl border text-center text-lg font-semibold outline-none transition ${isDark ? "border-slate-700 bg-slate-900 text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:bg-slate-950" : "border border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:border-cyan-400"}`}
                         />
                       ))}
@@ -353,6 +397,9 @@ export default function AuthModal({ theme = "light", onClose, onAuthSuccess }) {
                       Send OTP
                     </button>
                   </div>
+                  <p className={`mt-2 text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+                    Demo note: OTP is generated locally and shown in the notification message, not actually sent by email.
+                  </p>
                 </label>
 
                 <label className="block">
@@ -365,12 +412,14 @@ export default function AuthModal({ theme = "light", onClose, onAuthSuccess }) {
                       {otpDigits.map((digit, index) => (
                         <input
                           key={index}
+                          ref={(el) => (otpInputRefs.current[index] = el)}
                           type="text"
                           inputMode="numeric"
                           pattern="[0-9]*"
                           maxLength={1}
                           value={digit}
                           onChange={(e) => handleOtpDigitChange(index, e.target.value)}
+                          onKeyDown={(e) => handleOtpKeyDown(index, e)}
                           className={`h-11 w-full rounded-2xl border text-center text-lg font-semibold outline-none transition ${isDark ? "border-slate-700 bg-slate-900 text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:bg-slate-950" : "border border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:border-cyan-400"}`}
                         />
                       ))}
